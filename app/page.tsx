@@ -5,25 +5,30 @@ import { Footer } from "@/components/layout/Footer";
 import { LegacyRedirect } from "@/components/home/LegacyRedirect";
 import { siteConfig } from "@/lib/siteConfig";
 import { PillarCard } from "@/components/home/PillarCard";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
+import { createCollectionPageJsonLd } from "@/lib/jsonLd";
+
+const homeTitle = siteConfig.siteName;
+const homeDescription = siteConfig.siteDescription;
 
 export default function Home() {
   const pillars = [
     {
       title: "A curated archive",
       body: "A list of designs and creations submitted by community members, carefully curated for quality and innovation.",
-      href: "/archives",
+      href: "/archives/",
       cta: "Browse the archive",
     },
     {
       title: "Living dictionary",
       body: "An ever-growing dictionary of terms and concepts related to Minecraft technology.",
-      href: "/dictionary",
+      href: "/dictionary/",
       cta: "Open the dictionary",
     },
     {
       title: "Mods and tools",
       body: "Discover the best mods and tools to enhance your Minecraft experience and streamline your building process.",
-      href: "/mods-and-tools",
+      href: "/mods-and-tools/",
       cta: "See the recommendations",
     },
     {
@@ -33,16 +38,31 @@ export default function Home() {
       cta: "Join the Discord",
     },
   ];
+  const homeJsonLd = createCollectionPageJsonLd({
+    path: "/",
+    title: homeTitle,
+    description: homeDescription,
+    type: "WebPage",
+    numberOfItems: pillars.length,
+    items: pillars.map((pillar) => ({
+      name: pillar.title,
+      description: pillar.body,
+      url: pillar.href,
+      type: "WebPage",
+    })),
+  });
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-white">
-      <LegacyRedirect />
-      <HeaderBar
-        siteName={siteConfig.siteName}
-        view="home"
-        logoSrc={siteConfig.logoSrc}
-        discordInviteUrl={siteConfig.discordInviteUrl}
-      />
+    <>
+      <PageJsonLd data={homeJsonLd} />
+      <div className="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-white">
+        <LegacyRedirect />
+        <HeaderBar
+          siteName={siteConfig.siteName}
+          view="home"
+          logoSrc={siteConfig.logoSrc}
+          discordInviteUrl={siteConfig.discordInviteUrl}
+        />
 
       <main className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 lg:px-8">
         <section className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
@@ -95,13 +115,14 @@ export default function Home() {
 
             <p className="text-base leading-relaxed text-gray-900 dark:text-gray-200">
                 The LlamaMC Archive Template is an open-source project developed by the Llama Collective, designed to
-                empower communities to create and share their own archives of Minecraft storage technologies.
+                empower communities to create and share their own archives of Minecraft technologies.
             </p>
           </div>
         </section>
       </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </>
   );
 }
