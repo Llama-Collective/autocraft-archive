@@ -33,32 +33,32 @@ const normalizeBasePath = (value: string) => {
 };
 
 // Deployment configuration lives here rather than env variables.
-const siteOrigin = "https://llamamc.org";
+const siteOrigin = "https://autocraft.llamamc.org";
 // Set to "/viewer" (or "" for root) depending on where the site is hosted.
-const basePath = normalizeBasePath("website-template");
+const basePath = normalizeBasePath("");
 const assetPrefix = basePath || undefined;
 const siteUrl = `${siteOrigin.replace(/\/+$/, "")}${basePath || ""}`;
 
 export const siteConfig: SiteConfig = {
-  siteName: "Example Archive",
-  siteDescription: "Example archive website built with the LlamaMC Archive Template.",
+  siteName: "Minecraft Autocrafting Archive",
+  siteDescription: "Autocrafting made easy. A community dedicated to building and sharing autocrafting technologies in Minecraft.",
   pageDescriptions: {
-    archives: "Explore an archive of example designs and creations.",
-    dictionary: "An example dictionary of terms and concepts.",
+    archives: "Explore an archive of autocrafting designs and creations.",
+    dictionary: "A dictionary of autocrafting terms and concepts.",
     dictionaryExampleEntry: "This is an example dictionary entry used for demonstration purposes.",
   },
-  logoSrc: `${basePath}/logo.jpg`,
+  logoSrc: `${basePath}/logo.png`,
   basePath,
   assetPrefix,
   siteOrigin,
   siteUrl,
   archiveRepo: {
-    owner: "Llama-Collective",
-    repo: "demo-archive",
+    owner: "XPBot1",
+    repo: "Autocrafting-Archive",
     branch: "main",
   },
   lfsExtensions: ["mp4", "bin", "zip"],
-  repositoryUrl: "https://github.com/Llama-Collective/demo-archive",
-  discordInviteUrl: "https://discord.gg/J2M6fHYQnY",
-  embedNamespace: "example-archive",
+  repositoryUrl: "https://github.com/XPBot1/Autocrafting-Archive",
+  discordInviteUrl: "https://discord.gg/guZdbQ9KQe",
+  embedNamespace: "autocraft-archive",
 };

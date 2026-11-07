@@ -14,22 +14,16 @@ const homeDescription = siteConfig.siteDescription;
 export default function Home() {
   const pillars = [
     {
-      title: "A curated archive",
-      body: "A list of designs and creations submitted by community members, carefully curated for quality and innovation.",
+      title: "Archive",
+      body: "A curated list of autocrafting designs and creations submitted by community members.",
       href: "/archives/",
       cta: "Browse the archive",
     },
     {
-      title: "Living dictionary",
-      body: "An ever-growing dictionary of terms and concepts related to Minecraft technology.",
+      title: "Dictionary",
+      body: "A dictionary of terms and concepts related to autocrafting technology.",
       href: "/dictionary/",
       cta: "Open the dictionary",
-    },
-    {
-      title: "Mods and tools",
-      body: "Discover the best mods and tools to enhance your Minecraft experience and streamline your building process.",
-      href: "/mods-and-tools/",
-      cta: "See the recommendations",
     },
     {
       title: "Community-first",
@@ -79,13 +73,11 @@ export default function Home() {
           </div> */}
           <div className="px-6 py-8">
             <p className="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
-              Welcome to LlamaMC Archive
+              Welcome to the Autocrafting Archive
             </p>
-            <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">A website template for Minecraft archives</h1>
+            <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Craft things that craft things</h1>
             <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-900 dark:text-gray-200">
-              This is an example archive website built with the LlamaMC Archive Template. Feel free to explore the
-              archive and dictionary to see how the template works, and imagine what you could build with your own
-              archive!
+              Autocrafting made easy. A community dedicated to building and sharing autocrafting technologies in Minecraft.
             </p>
           </div>
         </section>
@@ -93,7 +85,7 @@ export default function Home() {
         <section className="mt-12 space-y-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-2xl font-semibold sm:text-3xl">Find exactly what you need</h2>
+              <h2 className="text-2xl font-semibold sm:text-3xl">Find what you need</h2>
             </div>
           </div>
 
@@ -104,21 +96,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mt-12 grid gap-6 lg:grid-cols-[1.2fr,0.8fr]">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="text-2xl font-semibold sm:text-3xl">Built by the community, for the community</h2>
-            </div>
-          </div>
-
-          <div className="space-y-4 rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-
-            <p className="text-base leading-relaxed text-gray-900 dark:text-gray-200">
-                The LlamaMC Archive Template is an open-source project developed by the Llama Collective, designed to
-                empower communities to create and share their own archives of Minecraft technologies.
-            </p>
-          </div>
-        </section>
       </main>
 
         <Footer />
