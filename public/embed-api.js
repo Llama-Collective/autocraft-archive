@@ -1,6 +1,6 @@
 /** Archive embed API v1. Dependency-free ES module for the parent page. */
 // Must match the site's siteConfig.embedNamespace; override per iframe with options.namespace.
-const defaultNamespace = "example-archive";
+const defaultNamespace = "autocraft-archive";
 const version = 1;
 
 export class CatalogEmbedError extends Error {

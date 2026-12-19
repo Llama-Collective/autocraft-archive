@@ -6,7 +6,6 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { getArchiveSlugInfo, getDictionarySlugInfo } from "@/lib/utils/urls";
-import { siteConfig } from "@/lib/siteConfig";
 
 type NotFoundKind = "archive" | "dictionary";
 
